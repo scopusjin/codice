@@ -59,8 +59,8 @@ Gestisci scenari	Manage scenarios
 Quando usare più scenari	When to use multiple scenarios
 Come inserire gli scenari	How to enter scenarios
 Puoi inserire gli scenari in qualsiasi ordine.	You can enter the scenarios in any order.
-L’app restituisce gli estremi ottenuti dai singoli scenari, senza ponderarli.	The app reports the outer bounds of the individual scenario estimates without weighting them.
-Non esiste un metodo validato per stabilire, nel singolo caso, se e quanto una condizione abbia inciso sul raffreddamento più di un’altra.	There is no validated method for determining, in an individual case, whether or by how much one condition affected cooling more than another.
+L’app restituisce gli estremi ottenuti dai singoli scenari, senza poterli ponderare.	The app reports the outer bounds of the individual scenario estimates but cannot weight them.
+Non esiste infatti un metodo validato per stabilire, nel singolo caso, se e quanto una condizione abbia inciso sul raffreddamento più di un’altra.	This is because there is no validated method for determining, in an individual case, whether or by how much one condition affected cooling more than another.
 Una variazione di durata molto breve può essere ragionevolmente trascurata, salvo in condizioni estreme.	A very brief change can reasonably be disregarded, except under extreme conditions.
 Da usare se il corpo si è trovato, o potrebbe ragionevolmente essersi trovato, in condizioni diverse. L’app considera le condizioni più favorevoli e più sfavorevoli al raffreddamento e fornisce un intervallo di stima che comprende entrambe.	Use this when the body was, or could reasonably have been, exposed to different conditions. The app considers the conditions most and least conducive to cooling and provides an estimated interval encompassing both.
 Variazioni di breve durata delle condizioni del corpo possono ragionevolmente essere trascurate.	Brief changes in the conditions affecting the body may reasonably be disregarded.

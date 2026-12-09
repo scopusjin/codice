@@ -187,7 +187,7 @@ for(const id of ['scenario','temperature','heavy','air']){
   assert.equal(hint.matches(':popover-open'),true);
   if(id==='scenario'){
     assert.match(hint.textContent,/^Puoi inserire gli scenari in qualsiasi ordine\./);
-    assert.match(hint.textContent,/senza ponderarli/);
+    assert.match(hint.textContent,/senza poterli ponderare/);
     assert.match(hint.textContent,/salvo in condizioni estreme/);
   }
   button.click();assert.equal(button['aria-expanded'],'false');

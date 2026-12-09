@@ -70,8 +70,8 @@ def render_scenarios_button(home=FULL_PAGE):
         clicked = st.button("Specifica più scenari", key="btn_fc_scenarios", type="secondary", width="content")
         _render_click_help(
             "Puoi inserire gli scenari in qualsiasi ordine. "
-            "L’app restituisce gli estremi ottenuti dai singoli scenari, senza ponderarli. "
-            "Non esiste un metodo validato per stabilire, nel singolo caso, se e quanto una condizione abbia inciso sul raffreddamento più di un’altra. "
+            "L’app restituisce gli estremi ottenuti dai singoli scenari, senza poterli ponderare. "
+            "Non esiste infatti un metodo validato per stabilire, nel singolo caso, se e quanto una condizione abbia inciso sul raffreddamento più di un’altra. "
             "Una variazione di durata molto breve può essere ragionevolmente trascurata, salvo in condizioni estreme.",
             "mortem_help_prudent_scenarios",
         )
