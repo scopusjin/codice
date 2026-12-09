@@ -10,7 +10,11 @@ window.FCCounters = ({root,q,num,step,recalc}) => {
     q('#'+id).addEventListener('input',()=>{changed(id);recalc();});
   }
   const helpItems=[
-    ['scenario','#scenario-help-anchor','Quando usare più scenari','Da usare se il corpo si è trovato, o potrebbe ragionevolmente essersi trovato, in condizioni diverse. L’app considera le condizioni più favorevoli e più sfavorevoli al raffreddamento e fornisce un intervallo di stima che comprende entrambe. Variazioni di breve durata delle condizioni del corpo possono ragionevolmente essere trascurate.'],
+    ['scenario','#scenario-help-anchor','Come inserire gli scenari',[
+      'Puoi inserire gli scenari in qualsiasi ordine.',
+      'L’app restituisce gli estremi ottenuti dai singoli scenari, senza ponderarli.',
+      'Non esiste un metodo validato per stabilire, nel singolo caso, se e quanto una condizione abbia inciso sul raffreddamento più di un’altra.',
+      'Una variazione di durata molto breve può essere ragionevolmente trascurata, salvo in condizioni estreme.'].join(' ')],
     ['teli','#teli-control','Esempi di teli','Lenzuola, asciugamani sottili.'],
     ['heavy','#heavy-control','Esempi di piumoni e coperte molto pesanti','Piumoni o coperte molto pesanti, spesse o imbottite.'],
     ['air','#air-row','Quando considerare le correnti d’aria','Considerare le correnti d’aria se interessano effettivamente il corpo per un periodo rilevante. Una finestra aperta o una corrente occasionale nell’ambiente non bastano.'],
