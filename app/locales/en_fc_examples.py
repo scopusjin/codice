@@ -677,32 +677,3 @@ TEXT = {'Mutanda contenitiva, pantaloni e tre camici bagnati, senza correnti d�
                                                                                                                                                           'dressing '
                                                                                                                                                           'gown.',
  'Sul fianco sulla moquette, con pigiama e slip.': 'On the side on carpet, with pyjamas and briefs.'}
-
-# Condensed card descriptions; full original conditions remain in Details.
-TEXT.update({
-    "Mutanda contenitiva, pantaloni e tre camici bagnati": "Supportive undergarment, trousers and three wet laboratory coats",
-    "Un camice completamente bagnato": "One wet-through laboratory coat",
-    "Superficie corporea bagnata; ambiente chiuso": "Wet body surface; indoors",
-    "Slip; appoggio termicamente neutro": "Briefs; thermally indifferent base",
-    "Pantaloni e mutande corte; appoggio neutro": "Trousers and short underpants; thermally indifferent base",
-    "Pantaloni e due paia di mutande lunghe; appoggio neutro": "Trousers and two pairs of long underpants; thermally indifferent base",
-    "Cardigan lungo, pantaloni e mutande lunghe spesse; appoggio neutro": "Long cardigan, trousers and thick long underpants; thermally indifferent base",
-    "Mutande lunghe e slip, coperta leggera, appoggio termicamente indifferente": "Long underpants and briefs, a light blanket, thermally indifferent base",
-    "Pantaloncini; giacca e pantaloni spostati, canottiera. Asciutto, appoggio neutro": "Shorts; displaced jacket and trousers, vest. Dry, thermally indifferent base",
-    "Mutande lunghe e pantaloncini; maglione e canottiera. Asciutto, appoggio neutro": "Long underpants and shorts; jumper and vest. Dry, thermally indifferent base",
-    "Pantaloncini e pantaloni; camicia spostata verso l’alto e canottiera. Asciutto, appoggio neutro": "Shorts and trousers; shirt displaced upwards and vest. Dry, thermally indifferent base",
-    "Pantaloni e mutande lunghe; giacca a vento aperta e maglione. Asciutto, appoggio neutro": "Trousers and long underpants; unfastened windproof jacket and jumper. Dry, thermally indifferent base",
-    "Pantaloni e mutande lunghe; giacca a vento, giacca, maglione e canottiera. Asciutto, appoggio neutro": "Trousers and long underpants; windproof jacket, jacket, jumper and vest. Dry, thermally indifferent base",
-    "Pantaloni e mutande lunghe; giacca, felpa, camicia e canottiera. Asciutto, appoggio neutro": "Trousers and long underpants; jacket, sweatshirt, shirt and vest. Dry, thermally indifferent base",
-    "Pantaloni, mutanda contenitiva e due paia di pantaloncini; giacca e canottiera. Asciutto, appoggio neutro": "Trousers, supportive undergarment and two pairs of shorts; jacket and vest. Dry, thermally indifferent base",
-    "Pantaloni, corsetto, collant e pantaloncini; gilet, camicia e due canottiere. Asciutto, appoggio neutro": "Trousers, corset, tights and shorts; waistcoat, shirt and two vests. Dry, thermally indifferent base",
-    "Cappotto di lana, pantaloni e pantaloncini; giacca, gilet, canottiera e camicia. Asciutto, appoggio neutro": "Woollen coat, trousers and shorts; jacket, waistcoat, vest and shirt. Dry, thermally indifferent base",
-    "Pantaloni, mutande lunghe e cinto con cuscinetto; giacca, maglione e canottiera. Asciutto, appoggio neutro": "Trousers, long underpants and a padded truss; jacket, jumper and vest. Dry, thermally indifferent base",
-    "Impermeabile foderato, abito di lana spesso, sottoveste, slip e collant. Asciutto, appoggio neutro": "Lined raincoat, thick woollen dress, petticoat, briefs and tights. Dry, thermally indifferent base",
-    "Due camici completamente bagnati": "Two wet-through laboratory coats",
-    "Mutande lunghe, abito e un camice; prova notturna su prato bagnato, cielo sereno": "Long underpants, dress and a laboratory coat; night-time experiment on wet grass, clear sky",
-    "Mutande lunghe, gonna e un camice; prova notturna su prato bagnato, cielo sereno": "Long underpants, skirt and a laboratory coat; night-time experiment on wet grass, clear sky",
-    "Corpo con indosso biancheria intima, su materassi con strati isolanti e sotto due coperte ordinarie e altri strati": "Body wearing underwear, on mattresses with insulating layers and covered by two ordinary blankets and other layers",
-    "Indumenti asciutti in più strati non uniformemente distribuiti; appoggio neutro": "Multiple unevenly distributed dry clothing layers; thermally indifferent base",
-    "Corpo nudo su materasso, sotto due coperte spesse": "Naked body on a mattress, covered by two thick blankets"
-})
