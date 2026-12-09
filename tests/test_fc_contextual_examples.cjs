@@ -39,6 +39,16 @@ assert.match(rendered,/Caso 01/);assert.match(rendered,/Caso 10/);
 // Compact summaries omit documentary weights; source records retain them.
 assert.doesNotMatch(rendered,/Peso:/);
 assert.equal(api.EXAMPLES.find(e=>e.id==='t6_7-01').weight,65);assert.match(rendered,/19\.3 °C/);
+const items=node=>node.children.flatMap(child=>[child,...items(child)]);
+const compactWater=items(nodes['example-list']).find(row=>
+  row.children?.[0]?.textContent==='Prova con corpo nudo in acqua quasi ferma, 20 °C. ' &&
+  row.children[1]?.textContent==='FC: 0.536.');
+assert.ok(compactWater,'Show the recorded conditions and temperature, with the exact observed FC');
+const waterDetails=compactWater.children[2];
+assert.equal(waterDetails.className,'example-details');
+assert.equal(waterDetails.open,false,'Keep explanatory notes collapsed by default');
+assert.match(text(waterDetails),/sospeso in acqua quasi ferma/);
+assert.match(text(waterDetails),/Valore individuale, non soglia universale/);
 assert.doesNotMatch(rendered,/tab\. 6\.7|Riferimento:|intervallo di confidenza/);
 assert.match(text(nodes['source-full-citations']),/Henssge/);
 assert(!nodes['source-full-citations'].children.some(n=>n.children.some(x=>x.children.length)));

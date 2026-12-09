@@ -23,6 +23,8 @@ assert.equal(nodes.surface.value,'0');assert.equal(nodes.water.value,'stagnante'
 assert.equal(translate.text('Fisse'),'Fixed');
 assert.equal(translate.text('FC 1.10 – 1.30'),'CF 1.10 – 1.30');
 assert.equal(translate.text('Rigor mortis'),'Rigor mortis');
+assert.equal(translate.text('Prova con corpo nudo in acqua quasi ferma, 20 °C.'),
+  'Experiment with a naked body in nearly still water, 20 °C.');
 const scenarioHelp=nodes['scenario-help'].textContent;
 assert.equal(translate.text(scenarioHelp),
   "You can enter the scenarios in any order. The app reports the outer bounds of the individual scenario estimates but cannot weight them. This is because there is no validated method for determining, in an individual case, whether or by how much one condition affected cooling more than another. A very brief change can reasonably be disregarded, except under extreme conditions.");

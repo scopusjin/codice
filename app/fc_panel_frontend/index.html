@@ -76,7 +76,7 @@ Estensione oltre FC 3 approvata per questa prova, non validazione sperimentale. 
 <strong id="source-kind"></strong>
 <p id="rule-source"></p>
 <p id="h08-notice" hidden></p>
-<div id="source-examples" hidden><p class="hint">Esempi ricavati da casistiche della letteratura scientifica con condizioni simili:</p><ul id="example-list"></ul></div>
+<div id="source-examples" hidden><p class="hint">Prove e casi dalla letteratura:</p><ul id="example-list"></ul></div>
 
 
 <div id="source-details"><span id="reference" hidden></span><p id="source-body" hidden></p><p id="source-extra" hidden></p><div id="source-full-citations"></div><p id="weight-source"></p>
@@ -439,6 +439,19 @@ const EXAMPLES=[];
 function exampleFCText(e){
   return e.observations|| (e.weightNote?'FC iniziale: '+e.fc+'; a '+e.weight.toFixed(1)+' kg: '+e.adjustedFc+'.':'FC: '+e.fc);
 }
+// A card describes a published observation, never the recommended FC.
+function exampleSummary(e){
+  const raw=exampleConditions(e);
+  const embedded=raw.match(/\s+Temperatura:\s*(-?\d+(?:\.\d+)?)\s*°C\.?$/);
+  const conditions=(embedded?raw.slice(0,embedded.index):raw).replace(/\.$/,'');
+  const input=String(e.archive?.temperature ?? embedded?.[1] ?? '').trim().replace(',','.');
+  const temperature=/^-?\d+(?:\.\d+)?$/.test(input)?', '+Number(input)+' °C':'';
+  const water=conditions==='Corpo nudo sospeso in acqua quasi ferma';
+  const label=e.type==='Caso operativo'?'Caso operativo: ':'Prova: ';
+  const description=(water?'Prova con corpo nudo in acqua quasi ferma':label+conditions)+temperature+'.';
+  const factor=exampleDecimalText(e.observations || 'FC: '+e.fc).replace(/\.$/,'')+'.';
+  return {description,factor};
+}
 function exampleWeightRelevant(e){
   if(e.weightNote)return true;
   const values=String(e.fc||'').match(/\d+(?:[.,]\d+)?/g)||[];
@@ -643,20 +656,23 @@ function showSource(){
   q('#weight-source').hidden=!active;
   q('#weight-source').textContent=active?'Il fattore di correzione è stato adattato al peso (FC per 70 kg = '+rangeText(result.range)+', per il peso di '+String(Number(w.toFixed(2)))+' kg = '+rangeText(suggestion)+').':'';
   if(active&&!result.sources.includes('weight'))sourceDetails(citations,SOURCES.weight);
-  q('#source-examples .hint').textContent=state==='Asciutto'&&(c.m+c.h>0||c.lightCover>0)?'Esempi sulle coperture dalla letteratura, anche per confronto: differenze di indumenti, appoggio e coperture sono segnalate quando presenti.':'Esempi ricavati da casistiche della letteratura scientifica con condizioni simili:';
   const list=q('#example-list');list.replaceChildren();q('#source-examples').hidden=examples.length===0;
   let overflow=null;
   for(const [index,e] of examples.entries()){
     const item=document.createElement('li');
-    const title=document.createElement('strong');
-    title.textContent=e.title+(e.type==='Caso operativo'?' (pratica medico-legale)':'');
-    const prefix=exampleWeightRelevant(e)?(e.type==='Simulatore'?'Peso virtuale standard: ':'Peso: ')+(e.weights||[e.virtualWeight??e.weight]).map(String).join(' / ')+' kg · ':'';
-    item.append(title,document.createTextNode(' — '+prefix+exampleConditions(e)+' '));
-    const value=document.createElement('strong');value.textContent=exampleDecimalText(exampleFCText(e));
-    item.append(value);
+    const compact=exampleSummary(e);
+    const value=document.createElement('strong');value.textContent=compact.factor;
+    item.append(document.createTextNode(compact.description+' '),value);
+    const details=document.createElement('details');details.className='example-details';
+    const summary=document.createElement('summary');summary.textContent='Dettagli';
+    const metadata=document.createElement('div');
     const note=(e.notes||'').replaceAll('La copertura è valutata insieme agli indumenti su appoggio neutro.','').trim();
-    if(note)item.append(document.createTextNode(' · '+exampleDecimalText(note)));
-    if(e.comparisonNote)item.append(document.createTextNode(' · '+e.comparisonNote));
+    const weights=exampleWeightRelevant(e)?(e.type==='Simulatore'?'Peso virtuale standard: ':'Peso: ')+(e.weights||[e.virtualWeight??e.weight]).map(String).join(' / ')+' kg.':'';
+    const context=[
+      e.title+'.',exampleConditions(e),weights,e.weightNote?exampleFCText(e):'',note,e.comparisonNote
+    ].filter(Boolean).map(exampleDecimalText).join(' ');
+    metadata.textContent=context;
+    details.append(summary,metadata);item.append(details);
     if(index<6)list.append(item);
     else{
       if(!overflow){

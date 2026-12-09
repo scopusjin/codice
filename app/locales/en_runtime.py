@@ -57,6 +57,11 @@ Impossibile preparare il file per Word:	Unable to prepare the file for Word:
 Specifica più scenari	Specify multiple scenarios
 Gestisci scenari	Manage scenarios
 Quando usare più scenari	When to use multiple scenarios
+Prove e casi dalla letteratura:	Published experiments and cases:
+Prova con corpo nudo in acqua quasi ferma	Experiment with a naked body in nearly still water
+Prova:	Experiment:
+Caso operativo:	Forensic case:
+Dettagli	Details
 Come inserire gli scenari	How to enter scenarios
 Puoi inserire gli scenari in qualsiasi ordine.	You can enter the scenarios in any order.
 L’app restituisce gli estremi ottenuti dai singoli scenari, senza poterli ponderare.	The app reports the outer bounds of the individual scenario estimates but cannot weight them.

@@ -111,6 +111,9 @@
 #fc-full #source-panel p{margin:4px 0;overflow-wrap:anywhere}
 #fc-full #example-list{margin:4px 0 6px;padding-left:1.2rem}
 #fc-full #example-list>li{margin:3px 0;line-height:1.35;overflow-wrap:anywhere}
+#fc-full #example-list .example-details{display:inline;margin:0 0 0 .4em}
+#fc-full #example-list .example-details summary{display:inline;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.15em}
+#fc-full #example-list .example-details[open]>div{margin:2px 0 4px}
 #fc-full .source-example{margin:8px 0;line-height:1.35}
 #fc-full #source-panel .source-example p{margin:2px 0}
 #fc-full a{color:light-dark(#236c50,#a0dbbd)}
