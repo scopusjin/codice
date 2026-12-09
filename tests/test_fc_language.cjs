@@ -1,6 +1,6 @@
 // Exercise the presentation layer with the real, unchanged FC engine.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const {panel,context,run,base,nodes}=require('./fc_panel_harness.cjs');
+const {api,panel,context,run,base,nodes}=require('./fc_panel_harness.cjs');
 const dictionary=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const textNodes=['Consiglia FC','Rigor mortis','Più scenari','Data'].map(data=>({data,parentElement:{closest:()=>false}}));
 const attributeNode={attributes:{'aria-label':'FC minimo'},hasAttribute(k){return k in this.attributes;},getAttribute(k){return this.attributes[k];},setAttribute(k,v){this.attributes[k]=v;}};
@@ -25,6 +25,15 @@ assert.equal(translate.text('FC 1.10 – 1.30'),'CF 1.10 – 1.30');
 assert.equal(translate.text('Rigor mortis'),'Rigor mortis');
 assert.equal(translate.text('Prova con corpo nudo in acqua quasi ferma, 20 °C.'),
   'Experiment with a naked body in nearly still water, 20 °C.');
+for(const [id,expected] of [
+  ['wet-41','Experiment: One wet-through laboratory coat.'],
+  ['blanket-H08','Experiment: Naked body on a mattress, covered by two thick blankets.'],
+  ['t6_4-B53','Experiment: Multiple unevenly distributed dry clothing layers; thermally indifferent base.'],
+]){
+  const example=api.EXAMPLES.find(e=>e.id===id);
+  assert.equal(translate.text(api.exampleSummary(example).description),expected);
+}
+assert.match(translate.text(api.EXAMPLES.find(e=>e.id==='wet-41').conditions),/in still air/);
 const scenarioHelp=nodes['scenario-help'].textContent;
 assert.equal(translate.text(scenarioHelp),
   "You can enter the scenarios in any order. The app reports the outer bounds of the individual scenario estimates but cannot weight them. This is because there is no validated method for determining, in an individual case, whether or by how much one condition affected cooling more than another. A very brief change can reasonably be disregarded, except under extreme conditions.");

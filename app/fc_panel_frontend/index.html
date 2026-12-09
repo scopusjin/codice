@@ -439,9 +439,21 @@ const EXAMPLES=[];
 function exampleFCText(e){
   return e.observations|| (e.weightNote?'FC iniziale: '+e.fc+'; a '+e.weight.toFixed(1)+' kg: '+e.adjustedFc+'.':'FC: '+e.fc);
 }
+// Short cards omit documented still air, but never omit wind or moving water.
+const SHORT_EXAMPLE_CONDITIONS={
+  'blanket-B33':'Corpo con indosso biancheria intima, su materassi con strati isolanti e sotto due coperte ordinarie e altri strati.',
+  't6_4-B53':'Indumenti asciutti in più strati non uniformemente distribuiti; appoggio neutro.',
+  'blanket-H08':'Corpo nudo su materasso, sotto due coperte spesse.',
+};
+function compactExampleConditions(e){
+  return SHORT_EXAMPLE_CONDITIONS[e.id] || exampleConditions(e)
+    .replace(/\. (?:Aria ferma|Assenza di correnti d’aria)\./gi,'.')
+    .replace(/(; )assenza di correnti d’aria, /gi,'$1')
+    .replace(/(?:, | e )(?:senza correnti(?: d’aria)?|assenza di correnti(?: d’aria)?)(?=[,.]|$)/gi,'');
+}
 // A card describes a published observation, never the recommended FC.
 function exampleSummary(e){
-  const raw=exampleConditions(e);
+  const raw=compactExampleConditions(e);
   const embedded=raw.match(/\s+Temperatura:\s*(-?\d+(?:\.\d+)?)\s*°C\.?$/);
   const conditions=(embedded?raw.slice(0,embedded.index):raw).replace(/\.$/,'');
   const input=String(e.archive?.temperature ?? embedded?.[1] ?? '').trim().replace(',','.');
@@ -635,7 +647,7 @@ function showSource(){
     link.href='https://drive.google.com/file/d/1mobrXHixi1aEEOPU2WC9H5i3rm-5E6rv/view';
     link.target='_blank';link.rel='noopener noreferrer';link.textContent='tabella 6.6';
     notice.append(bold,document.createTextNode(' nel caso sperimentale H08 (Henssge e Madea, 1988; Madea, 2016, '),link,
-      document.createTextNode('), un corpo nudo con addosso due coperte spesse, adagiato su materasso presentava FC 1.44. Il caso documenta la variabilità dell’isolamento effettivo delle coperture. Tenerne conto ed eventualmente modificare/perfezionare l’intervallo suggerito.'));
+      document.createTextNode('): corpo nudo su materasso, sotto due coperte spesse. FC: 1.44. Verifica se l’isolamento è comparabile al tuo caso.'));
   }
   const citations=q('#source-full-citations');citations.replaceChildren();
   const sourceIds=new Set(result.sources);
@@ -669,7 +681,7 @@ function showSource(){
     const note=(e.notes||'').replaceAll('La copertura è valutata insieme agli indumenti su appoggio neutro.','').trim();
     const weights=exampleWeightRelevant(e)?(e.type==='Simulatore'?'Peso virtuale standard: ':'Peso: ')+(e.weights||[e.virtualWeight??e.weight]).map(String).join(' / ')+' kg.':'';
     const context=[
-      e.title+'.',exampleConditions(e),weights,e.weightNote?exampleFCText(e):'',note,e.comparisonNote
+      e.title+'.',exampleDecimalText(e.conditions),weights,e.weightNote?exampleFCText(e):'',note,e.comparisonNote
     ].filter(Boolean).map(exampleDecimalText).join(' ');
     metadata.textContent=context;
     details.append(summary,metadata);item.append(details);

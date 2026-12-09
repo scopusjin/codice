@@ -715,3 +715,7 @@ TEXT.update({
 TEXT.update({
     "L’app mantiene per tre strati leggeri asciutti esposti a correnti d’aria il FC di 1.20–1.30 previsto per l’aria ferma. Questa estensione è un ragionamento dell’app.": "For three dry light layers exposed to moving air, the app retains the still-air correction factor of 1.20–1.30. This extension is an app assumption.",
 })
+
+TEXT.update({
+    "): corpo nudo su materasso, sotto due coperte spesse. FC: 1.44. Verifica se l’isolamento è comparabile al tuo caso.": "): naked body on a mattress, covered by two thick blankets. CF: 1.44. Check whether the insulation is comparable to your case."
+})

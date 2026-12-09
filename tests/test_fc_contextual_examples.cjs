@@ -69,4 +69,16 @@ assert.doesNotMatch(rendered,/Esperimento su cadavere|undefined/);
 rendered=show('Asciutto',{surface:'8',leaf:'dry','leaf-cover':'yes',air:'intermittent'});
 assert.match(rendered,/FC: 1\.77/);assert.match(rendered,/FC: 2\.72/);
 assert.match(rendered,/foglie/);
+// Every documented still-air clause is omitted in the short cards only.
+const stillAir=/aria ferma|senza correnti|assenza di correnti/i;
+const stillExamples=api.EXAMPLES.filter(e=>stillAir.test(e.conditions));
+assert(stillExamples.length>20);
+for(const e of stillExamples)assert.doesNotMatch(api.exampleSummary(e).description,stillAir,e.id);
+for(const e of api.EXAMPLES.filter(e=>/correnti continue|aria mobile|vento e pioggia|correnti d’aria/i.test(e.conditions)&&!stillAir.test(e.conditions))){
+  assert.match(api.exampleSummary(e).description,/correnti|vento/i,e.id);
+}
+show('Bagnato',{thin:'1'});
+const coat=items(nodes['example-list']).find(row=>row.children?.[0]?.textContent==='Prova: Un camice completamente bagnato. ');
+assert.ok(coat,'Still air should not appear in the visible description');
+assert.match(text(coat.children[2]),/aria ferma/);
 console.log('Contextual examples: condition matching, immersion, source links and simulator labels passed.');
