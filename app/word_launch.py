@@ -5,6 +5,33 @@ import re
 
 PREFIX = 'mt_'
 
+# Exact placeholders only. Older VBA versions removed every C from temperatures.
+_WORD_MISSING = frozenset({
+    '', 'da compilare', 'da ompilare', 'xx', 'xxxx', '-', '--', '/', '...',
+    'nd', 'n.d', 'n.d.', 'non disponibile', 'non rilevato', 'non rilevata',
+    'non misurato', 'non misurata', 'non noto', 'non nota',
+    'non valutato', 'non valutata',
+})
+_WORD_FIELD_MISSING = {
+    'mt_date': {'gg.mm.aaaa', 'xx.xx.xxxx'},
+    'mt_time': {'hh:mm', 'xx:xx', '--:--'},
+}
+
+
+def _optional_word_text(params, key):
+    """Return None for missing optional fields, without repairing malformed values."""
+    raw = params.get(key)
+    if raw is None:
+        return None
+    if not isinstance(raw, str):
+        raise ValueError('Valore non valido: ' + key)
+    # Trim Word end-of-cell marks and whitespace only at the edges.
+    raw = raw.strip().strip('\x07').strip()
+    normalized = ' '.join(raw.split()).casefold()
+    if normalized in _WORD_MISSING or normalized in _WORD_FIELD_MISSING.get(key, ()):
+        return None
+    return raw
+
 
 def launch_values(params):
     if params.get('mt_open') != '1':
@@ -19,18 +46,26 @@ def launch_values(params):
     for source, target, low, high in [('mt_weight', 'peso', 0, 1000),
                                       ('mt_ta', 'ta_base_val', -100, 100),
                                       ('mt_tr', 'rt_val', 0, 60)]:
-        raw = params.get(source, '').strip()
-        if raw:
-            value = float(raw.replace(',', '.'))
+        raw = _optional_word_text(params, source)
+        if raw is not None:
+            try:
+                value = float(raw.replace(',', '.'))
+            except ValueError as exc:
+                raise ValueError('Valore non valido: ' + source) from exc
             if not isfinite(value) or not low <= value <= high or (target == 'peso' and value == 0):
                 raise ValueError('Valore non valido: ' + source)
             values[target] = value
-    day, hour = params.get('mt_date', ''), params.get('mt_time', '')
-    if day:
+    day = _optional_word_text(params, 'mt_date')
+    hour = _optional_word_text(params, 'mt_time')
+    if day is not None:
         values['input_data_rilievo'] = datetime.strptime(day, '%d.%m.%Y').date()
-    if hour:
-        values['input_ora_rilievo'] = datetime.strptime(hour, '%H:%M').strftime('%H:%M')
-    values['usa_orario_custom'] = bool(day and hour)
+    if hour is not None:
+        parsed_hour = datetime.strptime(hour, '%H:%M').strftime('%H:%M')
+        # The full page defaults an absent date to today. Never bind an imported
+        # hour to that default when Word did not supply the inspection date.
+        if day is not None:
+            values['input_ora_rilievo'] = parsed_hour
+    values['usa_orario_custom'] = day is not None and hour is not None
     return values
 
 
@@ -84,6 +119,8 @@ def prepare_word_launch():
         pending = apply_word_measurements(pending, values)
     else:
         pending = snapshot_case(values, 'full')
+        if 'input_data_rilievo' not in values and _optional_word_text(params, 'mt_time') is not None:
+            st.warning('Ora dei rilievi non importata: manca la data. Inserire data e ora dei rilievi.')
     st.session_state['__case_pending_import'] = pending
     if params.get('mt_request'):
         st.session_state['__word_launch_pending'] = {

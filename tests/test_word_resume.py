@@ -30,6 +30,57 @@ class WordResumeTests(unittest.TestCase):
         self.assertNotIn('report',updated)
         self.assertEqual(apply_word_measurements(self.case,{})['inputs']['peso'],72.)
 
+    def test_resume_placeholder_preserves_saved_measurements_and_ranges(self):
+        from app.word_launch import apply_word_measurements, launch_values
+        state = restored_inputs(self.case)
+        state.update(ambient_temperature_range=True, stima_cautelativa_beta=True,
+                     ta_other_val=29., Ta_min_beta=25.5, Ta_max_beta=29.,
+                     __full_interval_ta_base_val=25.5, __full_interval_ta_other_val=29.)
+        case = snapshot_case(state, 'full', include_report=False)
+        case['report'] = {'detailed_text': 'Stima precedente.', 'detailed_html': '<p>Stima precedente.</p>'}
+        original = deepcopy(case)
+        values = launch_values(dict(mt_open='1', **self.params,
+            mt_weight='da compilare', mt_ta='da ompilare', mt_tr=''))
+        updated = apply_word_measurements(resume_case(self.event(case), self.params), values)
+        self.assertEqual(updated['inputs'], original['inputs'])
+        self.assertEqual(updated['signs'], original['signs'])
+        self.assertEqual(updated['fc_choice'], original['fc_choice'])
+        self.assertEqual(updated['fc_draft'], original['fc_draft'])
+        self.assertEqual(case, original)
+        self.assertNotIn('report', updated)
+        self.assertFalse(restored_inputs(updated)['show_results'])
+
+    def test_resume_does_not_create_missing_measurement(self):
+        from app.word_launch import apply_word_measurements, launch_values
+        for explicit_none in (False, True):
+            with self.subTest(explicit_none=explicit_none):
+                case = deepcopy(self.case)
+                if explicit_none:
+                    case['inputs']['ta_base_val'] = None
+                else:
+                    case['inputs'].pop('ta_base_val')
+                values = launch_values(dict(mt_open='1', **self.params,
+                    mt_weight='80', mt_ta='da ompilare', mt_tr='30,1'))
+                updated = apply_word_measurements(resume_case(self.event(case), self.params), values)
+                state = restored_inputs(updated)
+                self.assertIsNone(state.get('ta_base_val'))
+                self.assertEqual(state['peso'], 80.)
+                self.assertEqual(state['rt_val'], 30.1)
+                self.assertEqual(updated['signs'], case['signs'])
+                self.assertEqual(state['fc_other_val'], 1.2)
+
+    def test_resume_valid_zero_and_negative_ambient_override_saved_value(self):
+        from app.word_launch import apply_word_measurements, launch_values
+        for raw, expected in [('0', 0.), ('-5,2', -5.2)]:
+            with self.subTest(raw=raw):
+                values = launch_values(dict(mt_open='1', **self.params, mt_ta=raw))
+                updated = apply_word_measurements(self.case, values)
+                state = restored_inputs(updated)
+                self.assertEqual(state['ta_base_val'], expected)
+                self.assertEqual(state['__full_standard_ta_base_val'], expected)
+                self.assertEqual(state['peso'], 72.)
+                self.assertEqual(state['rt_val'], 33.9)
+
     def test_complete_restore_keeps_every_serialized_field(self):
         restored = resume_case(self.event(), self.params)
         self.assertEqual(restored, self.case)
@@ -58,11 +109,13 @@ prepare_word_launch()
 prepare_case_import('Stima_epoca_decesso.py')
 st.text('ready')
 """)
-        app.query_params.update(mt_open='1',mt_case='X26.84',mt_request='a'*32,mt_resume='1',mt_weight='999')
+        app.query_params.update(mt_open='1',mt_case='X26.84',mt_request='a'*32,mt_resume='1',mt_weight='999',mt_ta='da ompilare',mt_tr='')
         with patch('app.word_resume.render_word_resume',return_value=self.case):
             app.run()
         self.assertFalse(app.exception)
         self.assertEqual(app.session_state['peso'],999.)
+        self.assertEqual(app.session_state['ta_base_val'],25.5)
+        self.assertEqual(app.session_state['rt_val'],33.9)
         self.assertEqual(app.session_state['fc_other_val'],1.2)
         self.assertEqual(app.session_state['__word_return']['request_id'],'a'*32)
         self.assertNotIn('mt_resume',app.query_params)
